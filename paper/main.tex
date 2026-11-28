@@ -49,7 +49,7 @@
 \thanks{ORCID: \href{https://orcid.org/0009-0006-7494-9040}{0009-0006-7494-9040}.
 Manuscript licensed under CC-BY-4.0.
 Verification suite and figure scripts licensed under MIT and archived at
-\url{https://github.com/lluiseriksson/immanant-hurwitz-stability} (release \texttt{v1.0.0}).}
+\url{https://github.com/lluiseriksson/immanant-hurwitz-stability} (release \texttt{v1.0.1}).}
 
 \subjclass[2020]{Primary 15A15, 15A45; Secondary 05E05, 26C10, 30C15.}
 \keywords{Immanants, Hurwitz stability, half-plane property, Schur complement, positive-real functions, Young lattice, Catalan polynomials.}
@@ -57,7 +57,7 @@ Verification suite and figure scripts licensed under MIT and archived at
 \begin{document}
 
 \begin{abstract}
-For a partition $\lambda \vdash n$ and an $n\times n$ Hermitian positive semidefinite matrix $M \succeq 0$, we study the multivariate immanant polynomial $P_\lambda(X;M) := \imm_\lambda(X+M)$ on the open right half-plane polydisk $\cH_n^+ := \{\diag(x_1,\dots,x_n) : \re(x_k) > 0\ \forall k\}$ and its univariate specialization $X = x I_n$. While classical results of Schur (1918) and Lieb (1966) establish pointwise inequalities on the cone $\cH_n^{\succeq 0}$, the location of complex zeros of $\imm_\lambda(X+M)$ exhibits a sharp structural dichotomy governed by two partition invariants: the non-first-column box count $b(\lambda) := |\lambda| - \ell(\lambda)$ and the first row length $\lambda_1$.
+For a partition $\lambda \vdash n$ and an $n\times n$ Hermitian positive semidefinite matrix $M \succeq 0$, we study the multivariate immanant polynomial $P_\lambda(X;M) := \imm_\lambda(X+M)$ on the open right poly-half-plane $\cH_n^+ := \{\diag(x_1,\dots,x_n) : \re(x_k) > 0\ \forall k\}$ and its univariate specialization $X = x I_n$. While classical results of Schur (1918) and Lieb (1966) establish pointwise inequalities on the Hermitian positive semidefinite cone, the location of complex zeros of $\imm_\lambda(X+M)$ exhibits a sharp structural dichotomy governed by two partition invariants: the non-first-column box count $b(\lambda) := |\lambda| - \ell(\lambda)$ and the first row length $\lambda_1$.
 
 We prove four main theorems. First, at $b(\lambda) \le 1$, $\imm_{(2,1^{n-2})}(X+M)$ is universally multivariate Hurwitz stable over $\cH_n^+$, satisfying the sharp half-plane bound $\re(\imm_{(2,1^{n-2})}(X+M)/\det(X+M)) > \frac{3}{4}n - 1$ saturated as $y \to 0^+$ along $X = (y^3+iy)I_{2k}$ on $M = J_2^{\oplus k}$, together with a univariate quadrant Kantorovich refinement. Second, in small dimensions, $\per(X+M)/\imm_{(2,1)}(X+M)$ is universally multivariate positive-real at $n=3$, and both $\per(xI_4+R)$ and $\imm_{(2,2)}(xI_4+R)$ are Hurwitz stable for every $4\times 4$ correlation matrix $R \succeq 0$. Third, for rank-one perturbations $M = v v^*$, we derive an exact Frobenius--Pieri master formula, prove via an explicit four-column Vandermonde--Frobenius certificate and Newton's inequalities that universal rank-one stability across all shapes of width $\lambda_1$ holds if and only if $\lambda_1 \le 4$, obtain an explicit Laguerre integral formula for rectangular partitions, establish universal rank-one positive-real separation at $b(\lambda)=2$, and resolve the complete hook trichotomy on $J_n$ ($r \le 4$ always stable; $r=5$ stable iff $n \ge 7$; $r \ge 6$ always unstable via Hermite--Biehler and Newton's real-root discriminant). Fourth, even at small fixed first row $\lambda_1 \in \{2,3,4\}$, multi-block PSD matrices destabilize: for $M = J_2^{\oplus k}$, $\imm_{(2^k)}(xI_{2k}+J_2^{\oplus k})$ is a shifted Catalan polynomial that is Hurwitz stable if and only if $k \le 4$, failing via $\Delta_4 < 0$ for every $k \ge 5$, and explicit negative Hurwitz certificates destabilize $(2^{15},1,1)$, $(3^3)$, and $(4^2)$. We conclude with exact symbolic/rational verification and two open conjectures on $b=2$ multivariate separation and the $b \le 3$ stability boundary.
 \end{abstract}
@@ -72,7 +72,7 @@ Let $S_n$ be the symmetric group on $[n] := \{1,\dots,n\}$. For an integer parti
 \]
 introduced by Littlewood~\cite{Littlewood1950} to interpolate between the determinant ($\lambda = (1^n)$) and the permanent ($\lambda = (n)$). Over the cone of $n\times n$ Hermitian positive semidefinite (PSD) matrices $M \succeq 0$, Schur~\cite{Schur1918} proved the fundamental inequality $\imm_\lambda(M) \ge f^\lambda \det(M) \ge 0$, later refined by Lieb's permanental inequality~\cite{Lieb1966}, Heyfron's hook dominance theorem~\cite{Heyfron1988}, and Stembridge's positivity theory~\cite{Stembridge1991}.
 
-In contrast to real positivity on $M \succeq 0$, the complex zero locus of the \emph{immanant polynomial} $P_\lambda(X; M) := \imm_\lambda(X + M)$ for $X = \diag(x_1,\dots,x_n) \in \C^n$ on the open right half-plane polydisk $\cH_n^+ := \{\diag(x_1,\dots,x_n) : \re(x_k) > 0 \text{ for all } k \in [n]\}$ (and its univariate diagonal restriction $P_\lambda(x; M) := \imm_\lambda(x I_n + M)$) is far subtler. A polynomial $P(x_1,\dots,x_n)$ is \emph{multivariate Hurwitz stable} (or possesses the \emph{half-plane property}~\cite{ChoeOxleySokalWagner2004,BorceaBranden2009}) if $P(X) \ne 0$ for all $X \in \cH_n^+$; a univariate polynomial $P(x)$ is \emph{Hurwitz stable} (resp.\ \emph{strictly Hurwitz stable}) if all its roots satisfy $\re(x) \le 0$ (resp.\ $\re(x) < 0$).
+In contrast to real positivity on $M \succeq 0$, the complex zero locus of the \emph{immanant polynomial} $P_\lambda(X; M) := \imm_\lambda(X + M)$ for $X = \diag(x_1,\dots,x_n) \in \C^n$ on the open right poly-half-plane $\cH_n^+ := \{\diag(x_1,\dots,x_n) : \re(x_k) > 0 \text{ for all } k \in [n]\}$ (and its univariate diagonal restriction $P_\lambda(x; M) := \imm_\lambda(x I_n + M)$) is far subtler. A polynomial $P(x_1,\dots,x_n)$ is \emph{multivariate Hurwitz stable} (or possesses the \emph{half-plane property}~\cite{ChoeOxleySokalWagner2004,BorceaBranden2009}) if $P(X) \ne 0$ for all $X \in \cH_n^+$; a univariate polynomial $P(x)$ is \emph{Hurwitz stable} (resp.\ \emph{strictly Hurwitz stable}) if all its roots satisfy $\re(x) \le 0$ (resp.\ $\re(x) < 0$).
 
 For $\lambda = (1^n)$, $P_{(1^n)}(X;M) = \det(X+M)$ is trivially non-vanishing on $\cH_n^+$ because $\re(X+M) = \re(X) + M \succeq \re(X) \succ 0$. At the opposite extreme $\lambda = (n)$, the permanent $\per(x I_5 + J_5)$ of the $5\times 5$ all-ones matrix $J_5$ already has roots in $\re(x) > 0$ ($\max \re(x) \approx 0.2398$). This paper identifies the exact structural boundary separating universal Hurwitz stability from complex-plane destabilization across the Young lattice.
 
@@ -85,7 +85,7 @@ where $\ell(\lambda)$ denotes the number of nonzero parts of $\lambda$ and $\lam
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.96\textwidth]{figures/fig2_phase_diagram.pdf}
-  \caption{Hurwitz stability phase diagram across the $(b(\lambda),\lambda_1)$ Young lattice. Universal multivariate stability holds at $b(\lambda)\le 1$ (Theorem~\ref{thm:1}); rank-one stability across all widths holds iff $\lambda_1 \le 4$ (Theorem~\ref{thm:3}); multi-block matrices $J_r^{\oplus k}$ destabilize $(2^k)$ at $k \ge 5$, $(2^{15},1,1)$, $(3^3)$, and $(4^2)$ (Theorem~\ref{thm:4}).}
+  \caption{Hurwitz stability phase diagram across the $(b(\lambda),\lambda_1)$ Young lattice. Universal multivariate stability holds at $b(\lambda)\le 1$ (Theorem~\ref{thm:1}); rank-one stability across all widths holds iff $\lambda_1 \le 4$ (Theorem~\ref{thm:3}); multi-block matrices $J_r^{\oplus k}$ destabilize $(2^k)$ at $k \ge 5$, $(2^{15},1,1)$ on $J_2^{\oplus 16}$ (plotted with $(2^{13},1,1)$, $(2^{14},1,1)$ slightly vertically offset above $\lambda_1 = 2$ for readability), $(3^3)$, and $(4^2)$ (Theorem~\ref{thm:4}).}
   \label{fig:phase}
 \end{figure}
 
@@ -310,25 +310,21 @@ since $\chi_{(2,1)}((12)) = 0$. If $m_{11} = 0$ or $m_{22} = 0$, then $m_{12} = 
 \[
   \frac{\per(X+M)}{\imm_{(2,1)}(X+M)} = \frac{1}{2}\left(1 + \frac{\rho}{z_1 z_2}\right).
 \]
-Write $z_j = r_j e^{i\theta_j}$ with $|\theta_j| < \frac{\pi}{2}$ and $r_j > \sec\theta_j$, and set $u_j := \tan\theta_j \in \R$. Using $\cos(\theta_1+\theta_2)\cos\theta_1\cos\theta_2 = \frac{1 - u_1 u_2}{(1+u_1^2)(1+u_2^2)}$, we have
+Write $z_j = r_j e^{i\theta_j}$ with $|\theta_j| < \frac{\pi}{2}$ and $r_j > \sec\theta_j$, and set $u_j := \tan\theta_j \in \R$. We claim $\re(1/(z_1 z_2)) = \cos(\theta_1+\theta_2)/(r_1 r_2) > -\frac{1}{8}$. Indeed, if $\cos(\theta_1+\theta_2) \ge 0$, then $\re(1/(z_1 z_2)) \ge 0 > -\frac{1}{8}$ trivially. If instead $\cos(\theta_1+\theta_2) < 0$, then multiplying $0 < (r_1 r_2)^{-1} < \cos\theta_1 \cos\theta_2$ by the negative factor $8\cos(\theta_1+\theta_2)$ and using $\cos(\theta_1+\theta_2)\cos\theta_1\cos\theta_2 = \frac{1 - u_1 u_2}{(1+u_1^2)(1+u_2^2)}$ gives
 \[
   8\,\re\!\left(\frac{1}{z_1 z_2}\right) + 1 = \frac{8\cos(\theta_1+\theta_2)}{r_1 r_2} + 1 > \frac{8(1 - u_1 u_2)}{(1+u_1^2)(1+u_2^2)} + 1 = \frac{(u_1 u_2 - 3)^2 + (u_1 - u_2)^2}{(1+u_1^2)(1+u_2^2)} \ge 0.
 \]
-Hence $\re(1/(z_1 z_2)) > -\frac{1}{8}$ and $\re(\per/\imm_{(2,1)}) > \frac{1}{2}(1 - \frac{1}{8}) = \frac{7}{16} > 0$.
+Hence in all cases $\re(1/(z_1 z_2)) > -\frac{1}{8}$ and $\re(\per/\imm_{(2,1)}) = \frac{1}{2}(1 + \rho\,\re(1/(z_1 z_2))) > \frac{1}{2}(1 - \frac{1}{8}) = \frac{7}{16} > 0$.
 
 \emph{Case 2: $m_{11}, m_{22}, m_{33} > 0$.} Define $D := \diag(m_{11},m_{22},m_{33}) \succ 0$. Setting $W := D^{-1} X = \diag(w_1,w_2,w_3) \in \cH_3^+$ and $R := D^{-1/2} M D^{-1/2} \succeq 0$, we have $R_{kk} = 1$ and $X + M = D^{1/2}(W + R) D^{1/2}$. Because both $\per$ and $\imm_{(2,1)}$ scale by $\det(D) > 0$ under congruence by $D^{1/2}$, the ratio $f(W; R) := \per(W+R)/\imm_{(2,1)}(W+R)$ agrees with $\per(X+M)/\imm_{(2,1)}(X+M)$.
 
-To avoid any boundary pole when $\mathrm{rank}(R) = 1$, fix $\delta \in (0, 1)$ and pass to the strictly positive definite correlation matrix $R_\delta := (1-\delta)R + \delta I_3 \succ 0$. Letting $a := |(R_\delta)_{23}|^2$, $b := |(R_\delta)_{13}|^2$, $d := |(R_\delta)_{12}|^2$, and $c := \re\big((R_\delta)_{12}(R_\delta)_{23}\overline{(R_\delta)_{13}}\big)$, we have $0 \le a,b,d \le (1-\delta)^2 < 1$, $|c| \le \sqrt{abd} < 1$, and $\det(R_\delta) = 1 - a - b - d + 2c > 0$. Direct expansion of $S_3$ gives
+To avoid any boundary pole when $\mathrm{rank}(R) = 1$, fix $\delta \in (0, 1)$ and pass to the strictly positive definite correlation matrix $R_\delta := (1-\delta)R + \delta I_3 \succ 0$. Letting $a := |(R_\delta)_{23}|^2$, $b := |(R_\delta)_{13}|^2$, $d := |(R_\delta)_{12}|^2$, and $c := \re\big((R_\delta)_{12}(R_\delta)_{23}(R_\delta)_{31}\big)$ (equivalently $\re\big((R_\delta)_{12}(R_\delta)_{23}\overline{(R_\delta)_{13}}\big)$ since $R_\delta = R_\delta^*$), we have $0 \le a,b,d \le (1-\delta)^2 < 1$, $|c| \le \sqrt{abd} < 1$, and $\det(R_\delta) = 1 - a - b - d + 2c > 0$. Direct expansion of $S_3$ gives
 \begin{align*}
   \per(W + R_\delta) &= w_1 w_2 w_3 + (w_1 w_2 + w_1 w_3 + w_2 w_3) \\
   &\quad + (1+a)w_1 + (1+b)w_2 + (1+d)w_3 + (1+a+b+d+2c), \\
   \imm_{(2,1)}(W + R_\delta) &= 2 w_1 w_2 w_3 + 2(w_1 w_2 + w_1 w_3 + w_2 w_3) + 2(w_1 + w_2 + w_3) + 2(1-c).
 \end{align*}
-First, we check that $\imm_{(2,1)}(i T + R_\delta) \ne 0$ for all $T = \diag(t_1,t_2,t_3)$ with $t_1,t_2,t_3 \in \R$. Indeed, if both the real part $2(1 - c - e_2(t))$ and the imaginary part $2(e_1(t) - t_1 t_2 t_3)$ vanished, then $e_2(t) = 1 - c \in (0, 2)$ while $t_1 + t_2 + t_3 = t_1 t_2 t_3$. If $t_1 t_2 = 1$, then $t_1 + t_2 = 0$, giving $t_3 = 0$ and $e_2(t) = -1 < 0$. Otherwise $t_3 = (t_1+t_2)/(t_1 t_2 - 1)$ yields
-\[
-  e_2(t) = \frac{t_1^2 t_2^2 + t_1^2 + t_1 t_2 + t_2^2}{t_1 t_2 - 1} = 3 + \frac{t_1^2 t_2^2 + (t_1 - t_2)^2 + 3}{t_1 t_2 - 1},
-\]
-which is $< 0$ if $t_1 t_2 < 1$ and $> 3$ if $t_1 t_2 > 1$, contradicting $e_2(t) \in (0, 2)$. By Theorem~\ref{thm:1}(b), $\imm_{(2,1)}(W + R_\delta)$ is also non-vanishing on $\cH_3^+$, so $f_\delta(W) := f(W; R_\delta)$ is holomorphic on the entire closed orthant $\overline{\cH_3^+}$.
+Crucially, for \emph{every} $W = \diag(w_1,w_2,w_3) \in \overline{\cH_3^+}$ (including the pure imaginary boundary $i\R^3$ and every mixed boundary face where one or two $\re(w_k) = 0$), the shifted matrix $\widetilde{W} := W + \delta I_3$ lies strictly in the open poly-half-plane $\cH_3^+$ ($\re(w_k + \delta) \ge \delta > 0$ for $k=1,2,3$), while $(1-\delta)R \succeq 0$ is Hermitian PSD. Writing $W + R_\delta = \widetilde{W} + (1-\delta)R$, Theorem~\ref{thm:1}(b) guarantees $\imm_{(2,1)}(W + R_\delta) \ne 0$ on all of $\overline{\cH_3^+}$ (in fact, on the open neighborhood $\{\re(w_k) > -\delta\}$). Consequently, $f_\delta(W) := f(W; R_\delta)$ is holomorphic on an open neighborhood of the entire closed orthant $\overline{\cH_3^+}$.
 
 Evaluating on the boundary $W = i T$ ($t = (t_1,t_2,t_3)^T \in \R^3$) and writing $y := (t_2 t_3, t_1 t_3, t_1 t_2)^T$, the numerator of $\re(f_\delta(iT))$ decomposes into homogeneous even-degree forms:
 \begin{equation}\label{eq:G_decomp}
@@ -370,7 +366,10 @@ where the $C_4$ sum runs over the three undirected $4$-cycles of $K_4$. Expandin
   \per(x I_4 + R) &= x^4 + 4 x^3 + (6 + S_2)x^2 + (4 + 2S_2 + C_3)x + (1 + S_2 + S_{2,2} + C_3 + C_4), \\
   \tfrac{1}{2}\imm_{(2,2)}(x I_4 + R) &= x^4 + 4 x^3 + 6 x^2 + \big(4 - \tfrac{1}{2}C_3\big)x + \big(1 + S_{2,2} - \tfrac{1}{2}C_3\big).
 \end{align*}
-Since $R \succeq 0$ with $R_{ii} = 1$, every entry satisfies $|r_{ij}| \le 1$, whence $S_2 \in [0, 6]$, $S_{2,2} \in [0, 3]$, $|C_3| \le 8$, and $|C_4| \le 6$. Moreover, all immanants of a PSD matrix are nonnegative by Schur's theorem~\cite{Schur1918}, so both constant terms $\per(R)$ and $\frac{1}{2}\imm_{(2,2)}(R) = 1 + S_{2,2} - \frac{1}{2}C_3$ are nonnegative.
+Since $R \succeq 0$ with $R_{ii} = 1$, every entry satisfies $|r_{ij}| \le 1$, whence $S_2 \in [0, 6]$, $S_{2,2} \in [0, 3]$, $|C_3| \le 8$, and $|C_4| \le 6$. Moreover, all immanants of a PSD matrix are nonnegative by Schur's theorem~\cite{Schur1918}, so $\frac{1}{2}\imm_{(2,2)}(R) = 1 + S_{2,2} - \frac{1}{2}C_3 \ge 0$; for the permanent, iterating Lieb's permanental inequality~\cite{Lieb1966} on $1\times 1$ and complementary principal blocks yields strict positivity of both the constant and linear coefficients of $\per(x I_4 + R)$:
+\[
+  a_4 = \per(R) \ge \prod_{k=0}^3 R_{kk} = 1 > 0, \qquad a_3 = 4 + 2S_2 + C_3 = \sum_{j=0}^3 \per\big(R[\{j\}^c]\big) \ge \sum_{j=0}^3 1 = 4 > 0.
+\]
 
 For $\per(x I_4 + R)$, we have $\Delta_1 = 4 > 0$, $\Delta_2 = 20 + 2S_2 - C_3 \ge 12 > 0$, and
 \[
@@ -418,13 +417,17 @@ Explicitly, $R_0 = 1$, $R_1 = d_1 + 2d_2 + 3d_3 + 4d_4 = n$, $R_4 = d_4(d_3+d_4+
 \end{align*}
 Let $D_2 := R_1 R_2 - R_0 R_3$ and $D_3 := R_1 R_2 R_3 - R_0 R_3^2 - R_1^2 R_4$. Substituting $d_4 = 1 + u_4$ (valid whenever $\lambda_1 = 4$, with $d_1,d_2,d_3,u_4 \ge 0$) gives polynomials in $(d_1,d_2,d_3,u_4)$ every single monomial coefficient of which is at least $+1$, with constant terms $D_2(d_4=1) \ge 24$ and $D_3(d_4=1) \ge 192$. Likewise, when $\lambda_1 = 3$ ($d_4 = 0, d_3 = 1 + u_3$), every monomial coefficient of $D_2(d_1,d_2,1+u_3,0)$ is at least $+1$ with constant term $12$.
 
-Now fix $w \in \R_{\ge 0}^n$. Perturbing $w \mapsto w^{(\varepsilon)}$ with $w_i^{(\varepsilon)} := w_i + \varepsilon > 0$ ($\varepsilon > 0$) ensures $k_0 = n \ge \lambda_1$ and strict positivity of the normalized elementary symmetric averages $\hat{e}_k := e_k(w^{(\varepsilon)})/\binom{n}{k} > 0$. By Newton's inequalities~\cite{HornJohnson2013}, $\hat{e}_k^2 \ge \hat{e}_{k-1}\hat{e}_{k+1}$, which imply $\hat{e}_3 \le \hat{e}_1 \hat{e}_2$ and $\hat{e}_1 \hat{e}_4 \le \hat{e}_2 \hat{e}_3$, hence $\hat{e}_3^2 \le \hat{e}_1\hat{e}_2\hat{e}_3$ and $\hat{e}_1^2 \hat{e}_4 \le \hat{e}_1\hat{e}_2\hat{e}_3$. Writing $P_\lambda(x; w^{(\varepsilon)}) = f^\lambda x^{n-\lambda_1} Q_\varepsilon(x)$ where $Q_\varepsilon(x) = \sum_{k=0}^{\lambda_1} R_k \hat{e}_k x^{\lambda_1-k}$:
+Now fix $w \in \R_{\ge 0}^n$ and let $k_0 := |\{i \in [n] : w_i > 0\}|$. If $k_0 = 0$, then $P_\lambda(x; 0) = f^\lambda x^n$ has only zero roots. Assume henceforth that $k_0 \ge 1$, and set $m := \min(\lambda_1, k_0) \in \{1, 2, 3, 4\}$. Then the normalized elementary symmetric averages $\hat{e}_k := e_k(w)/\binom{n}{k}$ satisfy $\hat{e}_k > 0$ for $0 \le k \le m$ and $\hat{e}_k = 0$ for $k > m$. Because every $d_j \ge 0$ and $R_k > 0$ for $0 \le k \le \lambda_1$, we factor
+\[
+  P_\lambda(x; v v^*) = f^\lambda x^{n-m} Q_0(x), \qquad Q_0(x) := \sum_{k=0}^m R_k \hat{e}_k x^{m-k},
+\]
+where all $m + 1$ coefficients of $Q_0(x)$ are strictly positive. By Newton's inequalities~\cite{HornJohnson2013} on $w \in \R_{\ge 0}^n$, $\hat{e}_k^2 \ge \hat{e}_{k-1}\hat{e}_{k+1}$ holds for every $1 \le k \le m - 1$, yielding $\hat{e}_3 \le \hat{e}_1 \hat{e}_2$ (when $m \ge 3$) and $\hat{e}_1 \hat{e}_4 \le \hat{e}_2 \hat{e}_3$, hence $\hat{e}_3^2 \le \hat{e}_1\hat{e}_2\hat{e}_3$ and $\hat{e}_1^2 \hat{e}_4 \le \hat{e}_1\hat{e}_2\hat{e}_3$ (when $m = 4$):
 \begin{itemize}[leftmargin=1.8em]
-  \item If $\lambda_1 \le 2$, $Q_\varepsilon$ is linear or quadratic with positive coefficients, hence strictly Hurwitz stable.
-  \item If $\lambda_1 = 3$, $\Delta_2(Q_\varepsilon)/(f^\lambda)^2 = R_1 R_2 \hat{e}_1 \hat{e}_2 - R_0 R_3 \hat{e}_3 \ge D_2 \hat{e}_3 > 0$.
-  \item If $\lambda_1 = 4$, $\Delta_2(Q_\varepsilon)/(f^\lambda)^2 \ge D_2 \hat{e}_3 > 0$ and $\Delta_3(Q_\varepsilon)/(f^\lambda)^3 = R_1 R_2 R_3 \hat{e}_1\hat{e}_2\hat{e}_3 - R_0 R_3^2 \hat{e}_3^2 - R_1^2 R_4 \hat{e}_1^2\hat{e}_4 \ge D_3 \hat{e}_1\hat{e}_2\hat{e}_3 > 0$.
+  \item If $m \le 2$, $Q_0$ is linear or quadratic with strictly positive coefficients, hence strictly Hurwitz stable.
+  \item If $m = 3$ (so $\lambda_1 \in \{3, 4\}$ and $D_2 \ge 12 > 0$), $\Delta_2(Q_0) = R_1 R_2 \hat{e}_1 \hat{e}_2 - R_0 R_3 \hat{e}_3 \ge D_2 \hat{e}_3 > 0$.
+  \item If $m = 4$ (so $\lambda_1 = 4$, $D_2 \ge 24 > 0$, $D_3 \ge 192 > 0$), $\Delta_2(Q_0) \ge D_2 \hat{e}_3 > 0$ and $\Delta_3(Q_0) = R_1 R_2 R_3 \hat{e}_1\hat{e}_2\hat{e}_3 - R_0 R_3^2 \hat{e}_3^2 - R_1^2 R_4 \hat{e}_1^2\hat{e}_4 \ge D_3 \hat{e}_1\hat{e}_2\hat{e}_3 > 0$.
 \end{itemize}
-By Li\'enard--Chipart, all roots of $Q_\varepsilon$ lie in $\re(x) < 0$. Letting $\varepsilon \to 0^+$ via Lemma~\ref{lem:hb}(i) places all roots of $\imm_\lambda(x I_n + v v^*)$ in $\re(x) \le 0$ (even when $k_0 < \lambda_1$ drops the degree of the nonzero factor). Conversely, if $r \ge 5$, Part~(e)(ii)--(iii) below shows $\imm_{(r)}(x I_r + J_r) = Q_{r,r}(x)$ has roots in $\re(x) > 0$.
+By Li\'enard--Chipart, every root of $Q_0$ lies strictly in $\re(x) < 0$, so all nonzero roots of $\imm_\lambda(x I_n + v v^*)$ lie strictly in $\re(x) < 0$ (and all roots lie in $\re(x) \le 0$). Conversely, if $r \ge 5$, Part~(e)(ii)--(iii) below shows $\imm_{(r)}(x I_r + J_r) = Q_{r,r}(x)$ has roots in $\re(x) > 0$.
 
 \medskip
 \noindent\textbf{Part (c).} For the rectangle $\lambda = (w^k) \vdash n = wk$, the unique horizontal $j$-strip ($0 \le j \le w$) removes $j$ boxes from the bottom row, leaving $\mu = (w^{k-1}, w-j)$. Comparing the hook products~\eqref{eq:hook} of $(w^k)$ and $(w^{k-1}, w-j)$:
@@ -447,10 +450,10 @@ Since $\frac{1}{\Gamma(k)}\int_0^\infty e^{-t} t^{k-1+j}\,dt = \frac{\Gamma(k+j)
 \noindent\textbf{Part (d).} Let $n \ge 4$. Direct evaluation of Part~(a) gives $c((2,1^{n-2})) = [n-1,\, n-1,\, 2]$, $c((3,1^{n-3})) = [\binom{n-1}{2},\, \binom{n-1}{2},\, 2(n-2),\, 6]$, and $c((2,2,1^{n-4})) = [\frac{n(n-3)}{2},\, \frac{n(n-3)}{2},\, 2(n-3)]$. Let $e_j := e_j(w) \ge 0$. If $e_2 = 0$, then $w$ has at most one nonzero coordinate so $e_3 = 0$ and both ratios reduce to positive constants $\frac{n-2}{2}$ and $\frac{n(n-3)}{2(n-1)}$. Assume $e_2 > 0$. Then $P_{(2,1^{n-2})}(x; v v^*) = x^{n-3} q_0(x)$ with $q_0(x) = (n-1)x^3 + (n-1)e_1 x^2 + 2e_2 x$ having all roots in $\re(x) \le 0$ and no poles in $\re(x) > 0$. On the boundary $x = i y$ ($y \in \R\setminus\{0\}$), dividing out $y^2$ gives quadratics in $t := y^2$:
 \begin{align*}
   \frac{\re\big(P_{(3,1^{n-3})}(iy)\,\overline{P_{(2,1^{n-2})}(iy)}\big)}{y^{2n-4}}
-  &= \frac{(n-1)^2(n-2)}{2} t^2 + \frac{(n-1)\big[(n-1)(n-2)e_1^2 + 2(n-6)e_2\big]}{2} t \\
+  &= \frac{(n-1)^2(n-2)}{2} t^2 + \frac{(n-1)(n-2)\big[(n-1)e_1^2 - 6e_2\big]}{2} t \\
   &\quad + \big[4(n-2)e_2^2 - 6(n-1)e_1 e_3\big], \\
   \frac{\re\big(P_{(2,2,1^{n-4})}(iy)\,\overline{P_{(2,1^{n-2})}(iy)}\big)}{y^{2n-4}}
-  &= \frac{n(n-1)(n-3)}{2} t^2 + \frac{(n-1)(n-3)\big[n e_1^2 - 4 e_2\big]}{2} t + 4(n-3)e_2^2.
+  &= \frac{n(n-1)(n-3)}{2} t^2 + \frac{(n-3)\big[n(n-1) e_1^2 - 2(3n-2) e_2\big]}{2} t + 4(n-3)e_2^2.
 \end{align*}
 By Newton's inequalities on $w_1,\dots,w_n \ge 0$, we have $e_1^2 \ge \frac{2n}{n-1} e_2$ and $e_2^2 \ge \frac{3(n-1)}{2(n-2)} e_1 e_3$. The constant term of the first quadratic is therefore $\ge 0$ (and $4(n-3)e_2^2 > 0$ for the second). Writing $e_1^2 = \frac{2n}{n-1} e_2 + \delta$ ($\delta \ge 0$), the coefficient of $t$ in the first quadratic becomes $\frac{1}{2}(n-1)(n-2)\big[(n-1)\delta + 2(n-3)e_2\big] > 0$ for all $n \ge 4$, and in the second becomes $\frac{1}{2}(n-1)(n-3)\big[n\delta + 2(n-2)e_2\big] > 0$ for all $n \ge 4$. Thus both boundary real parts are strictly positive on $i\R\setminus\{0\}$; since $q_0(x)$ has at most a simple zero at $x = 0$ (where $P_{(3,1^{n-3})}/q_0$ has positive residue $\frac{6 e_3}{2 e_2} \ge 0$ and $P_{(2,2,1^{n-4})}/q_0$ is regular with value $n-3 > 0$), the harmonic minimum principle on $\re(x) > 0$ (with positive limit at $\infty$) completes the proof.
 
@@ -495,24 +498,25 @@ We now prove Theorem~\ref{thm:4}, demonstrating how direct sums $J_b^{\oplus k}$
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.98\textwidth]{figures/fig1_zero_loci.pdf}
-  \caption{Complex zero migration across $\re(x) = 0$. (a)~Rightmost zero pair of the Catalan polynomial $\imm_{(2^k)}(x I_{2k} + J_2^{\oplus k})$ crosses from $-0.0237 \pm 0.391i$ ($k=4$) into $+0.00657 \pm 0.319i$ ($k=5$). (b)~Rightmost zero pair of the $r=5$ hook $Q_{5,n}(x)$ stabilizes across $\re(x)=0$ from $+0.0641 \pm 3.102i$ ($n=6$) to $-0.0605 \pm 3.042i$ ($n=7$).}
+  \caption{Complex zero migration across $\re(x) = 0$. (a)~Rightmost zero pair of the Catalan polynomial $\imm_{(2^k)}(x I_{2k} + J_2^{\oplus k})$ crosses from $-0.0237 \pm 0.395i$ ($k=4$) into $+0.00657 \pm 0.318i$ ($k=5$). (b)~Rightmost zero pair of the $r=5$ hook $Q_{5,n}(x)$ stabilizes across $\re(x)=0$ from $+0.0641 \pm 3.102i$ ($n=6$) to $-0.0605 \pm 3.042i$ ($n=7$).}
   \label{fig:zeros}
 \end{figure}
 
 \begin{proof}[Proof of Theorem~\ref{thm:4}]
 \textbf{Part (a).} Since $M = J_2^{\oplus k}$ is block diagonal with $2\times 2$ blocks $J_2$, only permutations $\sigma \in S_2^k \le S_{2k}$ contribute to $\imm_{(2^r,1^{2k-2r})}(xI_{2k} + J_2^{\oplus k})$. If $\sigma$ consists of $j$ transpositions and $k-j$ identities across the $k$ blocks, its cycle type is $(2^j, 1^{2k-2j})$, its matrix-entry product is $(x+1)^{2k-2j}$, and there are $\binom{k}{j}$ such permutations.
 
-Conjugating $(2^r, 1^{2k-2r})$ yields $(2k-r, r)$, so $\chi_{(2^r,1^{2k-2r})}(\sigma) = (-1)^j \chi_{(2k-r,r)}(2^j, 1^{2k-2j})$. By the Frobenius two-row character formula~\cite{Macdonald1995}, $\chi_{(2k-r,r)}(\mu) = [z^r]\,(1-z)\prod_{c \in \mu}(1+z^c)$, giving
+Conjugating $(2^r, 1^{2k-2r})$ yields $(2k-r, r)$, so $\chi_{(2^r,1^{2k-2r})}(\sigma) = (-1)^j \chi_{(2k-r,r)}(2^j, 1^{2k-2j})$. By the Frobenius two-row character formula~\cite{Macdonald1995}, $\chi_{(2k-r,r)}(\mu) = [z^r]\,(1-z)\prod_{c \in \mu}(1+z^c)$ for $0 \le r \le k$, giving the polynomial congruence modulo $z^{k+1}$:
 \[
-  \sum_{r=0}^k \chi_{(2^r,1^{2k-2r})}(2^j, 1^{2k-2j}) z^r = (-1)^j (1-z)(1+z^2)^j (1+z)^{2k-2j}.
+  \sum_{r=0}^k \chi_{(2^r,1^{2k-2r})}(2^j, 1^{2k-2j}) z^r \equiv (-1)^j (1-z)(1+z^2)^j (1+z)^{2k-2j} \pmod{z^{k+1}}.
 \]
 Multiplying by $\binom{k}{j}(x+1)^{2k-2j}$ and summing over $j = 0,\dots,k$ yields
 \begin{align*}
   \sum_{r=0}^k \imm_{(2^r,1^{2k-2r})}(xI_{2k} + J_2^{\oplus k}) z^r
-  &= (1-z) \sum_{j=0}^k \binom{k}{j} \big(-(1+z^2)\big)^j \big((x+1)(1+z)\big)^{2k-2j} \\
+  &\equiv (1-z) \sum_{j=0}^k \binom{k}{j} \big(-(1+z^2)\big)^j \big((x+1)(1+z)\big)^{2k-2j} \\
   &= (1-z)\Big((x+1)^2(1+z)^2 - (1+z^2)\Big)^k \\
-  &= (1-z)\Big(x(x+2)(1+z)^2 + 2z\Big)^k = G_k(x,z).
+  &= (1-z)\Big(x(x+2)(1+z)^2 + 2z\Big)^k = G_k(x,z) \pmod{z^{k+1}},
 \end{align*}
+so $\imm_{(2^r,1^{2k-2r})}(x I_{2k} + J_2^{\oplus k}) = [z^r] G_k(x, z)$ for every $0 \le r \le k$.
 
 \medskip
 \noindent\textbf{Part (b).} Expanding $G_k(x,z)$ by the binomial theorem gives
