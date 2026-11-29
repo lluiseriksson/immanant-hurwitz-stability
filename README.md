@@ -1,6 +1,6 @@
 # The Hurwitz Stability Dichotomy of Immanant Polynomials over the Hermitian Positive Semidefinite Cone
 
-**Author:** Lluis Eriksson (ORCID: [0009-0006-7494-9040](https://orcid.org/0009-0006-7494-9040), `editor@airr.science`)  
+**Author:** Lluis Eriksson (ORCID: [](), `editor@airr.science`)  
 **Repository:** `https://github.com/lluiseriksson/immanant-hurwitz-stability` (`v1.0.0`)  
 **Licenses:** Manuscript `CC-BY-4.0` · Verification & plotting code `MIT`
 
